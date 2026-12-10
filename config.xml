@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="http://tvpinlock.local/app" version="1.5.0" viewmodes="maximized">
+    <access origin="*" subdomains="true"/>
+    <tizen:allow-mixed-content>true</tizen:allow-mixed-content>
+    <tizen:content-security-policy>default-src * 'unsafe-inline' 'unsafe-eval' data: blob: file:; connect-src * http://127.0.0.1:8145</tizen:content-security-policy>
+    <tizen:application id="TVPinLock0.Lock" package="TVPinLock0" required_version="3.0"/>
+    <name>TV-Lock</name>
+    <description>PIN parental lock for Samsung Tizen TVs (locks individual apps, Live TV, or the entire TV with Samsung's native 123 number bar).</description>
+    <content src="index.html"/>
+    <icon src="icon.png"/>
+    <feature name="http://tizen.org/feature/screen.size.all"/>
+    <feature name="http://tizen.org/feature/web.service"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/use.ime" value="false"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/prelaunch.support" value="true"/>
+    <tizen:service id="TVPinLock0.Guard" on-boot="true" auto-restart="true">
+        <tizen:content src="service/index.js"/>
+        <tizen:name>TV-Lock Guard</tizen:name>
+        <tizen:description>Background standby detector and lock screen guard</tizen:description>
+    </tizen:service>
+    <tizen:profile name="tv-samsung"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.info"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.audio"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.window"/>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:privilege name="http://developer.samsung.com/privilege/network.public"/>
+    <tizen:app-control>
+        <tizen:src name="index.html" reload="disable"/>
+        <tizen:operation name="http://samsung.com/appcontrol/operation/eden_resume"/>
+    </tizen:app-control>
+    <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="enable"
+                   encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>

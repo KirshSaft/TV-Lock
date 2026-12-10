@@ -1,0 +1,14 @@
+# IDE / Editor
+.idea/
+.vscode/
+*.iml
+
+# Build output
+dist/
+*.wgt
+
+# OS / Temp
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

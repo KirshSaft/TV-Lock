@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TV-Lock</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="screen">
+        <div class="topbar">
+            <div class="clock" id="clock">--:--</div>
+            <div class="badge" id="status-badge">TV Locked</div>
+        </div>
+
+        <div class="card" id="card">
+            <svg class="lock-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="28" width="36" height="28" rx="8" fill="#2563EB" stroke="#93C5FD" stroke-width="2.5"/>
+                <path d="M22 28V20C22 14.477 26.477 10 32 10C37.523 10 42 14.477 42 20V28" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="32" cy="40" r="3.5" fill="#FFFFFF"/>
+                <rect x="30.5" y="42" width="3" height="6" rx="1.5" fill="#FFFFFF"/>
+            </svg>
+
+            <div class="title" id="title">TV-Lock</div>
+            <div class="subtitle" id="subtitle">Connecting…</div>
+
+            <div id="pin-section" class="pin-wrap">
+                <div class="pin-dots">
+                    <div class="pin-box active" id="box-0"><div class="pin-dot"></div></div>
+                    <div class="pin-box" id="box-1"><div class="pin-dot"></div></div>
+                    <div class="pin-box" id="box-2"><div class="pin-dot"></div></div>
+                    <div class="pin-box" id="box-3"><div class="pin-dot"></div></div>
+                </div>
+            </div>
+
+            <div class="menu-list hidden" id="menu-section"></div>
+
+            <div class="hint-footer" id="hint-footer">
+                Press OK (or 123 button) to open Samsung's 123 number bar.
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

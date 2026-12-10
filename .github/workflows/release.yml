@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Checks & Simulator Tests
+        run: npm test
+
+      - name: Build TV-Lock.wgt
+        run: |
+          npm run build
+          python3 -c "import zipfile; z = zipfile.ZipFile('dist/TV-Lock.wgt'); assert z.testzip() is None; print('ZIP OK:', z.namelist())"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/TV-Lock.wgt
+          generate_release_notes: true

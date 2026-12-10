@@ -1,0 +1,17 @@
+{
+  "name": "tv-lock",
+  "version": "1.5.0",
+  "description": "PIN parental lock for Samsung Tizen TVs (locks individual apps, Live TV, or the entire TV using Samsung's native 123 number bar).",
+  "license": "MIT",
+  "author": "KirshSaft",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KirshSaft/TV-Lock.git"
+  },
+  "scripts": {
+    "check": "node --check js/app.js && node --check service/index.js",
+    "test": "node --check js/app.js && node --check service/index.js && node test-sim.js",
+    "build": "node build.js",
+    "preview": "node preview-pc.js"
+  }
+}

@@ -1,0 +1,408 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Samsung Tizen WebView uses a 1280x720 CSS viewport on QLED/8K TVs: use 100vw/100vh so nothing clips */
+html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #0b0f17;
+    color: #f2f5f9;
+    font-family: "SamsungOne", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.screen {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 135px;
+    position: relative;
+    background: radial-gradient(circle at 50% 24%, #18263e 0%, #0b0f17 70%);
+}
+
+.screen.menu-view {
+    padding-top: 44px;
+}
+
+.screen.menu-view .card {
+    padding: 22px 40px;
+}
+
+.screen.menu-view .lock-icon {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 8px;
+}
+
+.screen.menu-view .title {
+    font-size: 25px;
+    margin-bottom: 4px;
+}
+
+.screen.menu-view .subtitle {
+    font-size: 16px;
+    margin-bottom: 14px;
+    min-height: 22px;
+}
+
+.screen.menu-view .hint-footer {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.topbar {
+    position: absolute;
+    top: 36px;
+    left: 56px;
+    right: 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #8fa1b8;
+}
+
+.clock {
+    font-size: 34px;
+    font-weight: 300;
+    color: #e6edf5;
+    letter-spacing: 1px;
+}
+
+.badge {
+    font-size: 16px;
+    padding: 7px 18px;
+    border-radius: 999px;
+    background-color: #162235;
+    border: 1px solid #283a56;
+    color: #b8c7dc;
+}
+
+/* Positioned cleanly in the upper center so Samsung's bottom 123 bar sits comfortably below */
+.card {
+    width: 680px;
+    max-width: 90vw;
+    padding: 38px 46px;
+    border-radius: 22px;
+    background-color: #121a28;
+    border: 1px solid #24334a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.lock-icon {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 14px;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #96a7be;
+    margin-bottom: 26px;
+    min-height: 26px;
+    text-align: center;
+}
+
+.subtitle.error {
+    color: #ff6b6b;
+}
+
+.subtitle.ok {
+    color: #4cd97b;
+}
+
+.pin-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 4 Samsung-style PIN boxes (margin instead of Flexbox gap for Tizen 5.5 / Chromium 69 compatibility) */
+.pin-dots {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+.pin-box {
+    width: 68px;
+    height: 74px;
+    border-radius: 14px;
+    background-color: #0b111c;
+    border: 2px solid #2c3e5a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.pin-box + .pin-box {
+    margin-left: 18px;
+}
+
+.pin-box.active {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.24);
+}
+
+.pin-box.filled {
+    border-color: #60a5fa;
+    background-color: #132036;
+}
+
+.pin-box.error {
+    border-color: #ff5c5c;
+    background-color: #2a1418;
+}
+
+.pin-dot {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.1s ease, transform 0.1s ease;
+}
+
+.pin-box.filled .pin-dot {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.hint-footer {
+    margin-top: 24px;
+    font-size: 15px;
+    color: #6f829c;
+    text-align: center;
+}
+
+/* Parent Settings Menu */
+.menu-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-top: 2px;
+}
+
+.menu-item {
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: 14px;
+    background-color: #182336;
+    border: 2px solid #263650;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-item + .menu-item {
+    margin-top: 8px;
+}
+
+.menu-item.compact {
+    padding: 9px 18px;
+}
+
+.menu-item.focused {
+    background-color: #1e3a6d;
+    border-color: #7cb3ff;
+}
+
+.menu-left {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.menu-label {
+    font-size: 19px;
+    font-weight: 500;
+    color: #f4f7fb;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.menu-desc {
+    font-size: 14px;
+    color: #8fa2bc;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.menu-val {
+    font-size: 17px;
+    font-weight: 600;
+    color: #60a5fa;
+    margin-left: 18px;
+    white-space: nowrap;
+}
+
+.menu-val.free {
+    color: #4cd97b;
+}
+
+.menu-val.locked {
+    color: #ff7b7b;
+}
+
+.scroll-hint {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #7d91ad;
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Crisp 1920x1080 scaling for Full-HD / 4K / 8K Samsung Tizen WebViews (keeps PIN card well above bottom 123 bar) */
+@media (min-width: 1600px) and (min-height: 900px) {
+    .screen {
+        padding-top: 175px;
+    }
+
+    .screen.menu-view {
+        padding-top: 80px;
+    }
+
+    .topbar {
+        top: 48px;
+        left: 76px;
+        right: 76px;
+    }
+
+    .clock {
+        font-size: 46px;
+    }
+
+    .badge {
+        font-size: 21px;
+        padding: 10px 24px;
+    }
+
+    .card {
+        width: 920px;
+        padding: 50px 60px;
+        border-radius: 28px;
+    }
+
+    .screen.menu-view .card {
+        padding: 32px 54px;
+    }
+
+    .lock-icon {
+        width: 72px;
+        height: 72px;
+        margin-bottom: 18px;
+    }
+
+    .screen.menu-view .lock-icon {
+        width: 52px;
+        height: 52px;
+        margin-bottom: 10px;
+    }
+
+    .title {
+        font-size: 38px;
+        margin-bottom: 8px;
+    }
+
+    .screen.menu-view .title {
+        font-size: 34px;
+        margin-bottom: 6px;
+    }
+
+    .subtitle {
+        font-size: 24px;
+        margin-bottom: 34px;
+        min-height: 34px;
+    }
+
+    .screen.menu-view .subtitle {
+        font-size: 21px;
+        margin-bottom: 20px;
+        min-height: 28px;
+    }
+
+    .pin-box {
+        width: 92px;
+        height: 100px;
+        border-radius: 18px;
+        border-width: 3px;
+    }
+
+    .pin-box + .pin-box {
+        margin-left: 24px;
+    }
+
+    .pin-dot {
+        width: 23px;
+        height: 23px;
+    }
+
+    .hint-footer {
+        margin-top: 32px;
+        font-size: 20px;
+    }
+
+    .screen.menu-view .hint-footer {
+        margin-top: 18px;
+        font-size: 19px;
+    }
+
+    .menu-item {
+        padding: 18px 26px;
+        border-radius: 18px;
+    }
+
+    .menu-item + .menu-item {
+        margin-top: 11px;
+    }
+
+    .menu-item.compact {
+        padding: 13px 24px;
+    }
+
+    .menu-label {
+        font-size: 25px;
+    }
+
+    .menu-desc {
+        font-size: 19px;
+        margin-top: 4px;
+    }
+
+    .menu-val {
+        font-size: 23px;
+        margin-left: 24px;
+    }
+
+    .scroll-hint {
+        margin-top: 10px;
+        font-size: 18px;
+    }
+}
